@@ -1,5 +1,12 @@
-import React from "react";
+import TaskColumn from "./TaskColumn";
 
 export default function TaskBoard() {
-  return <div>TaskBoard</div>;
+  return (
+    <div>
+      TaskBoard
+      <div>
+        <TaskColumn />
+      </div>
+    </div>
+  );
 }
