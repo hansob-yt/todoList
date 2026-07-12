@@ -1,11 +1,9 @@
 import TaskBoard from "../features/tasks/TaskBoard";
 
-function App() {
+export default function App() {
   return (
     <>
       <TaskBoard />
     </>
   );
 }
-
-export default App;
