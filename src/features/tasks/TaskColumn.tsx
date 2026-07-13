@@ -6,17 +6,24 @@ type TaskColumnProps = {
   title: string;
   status: TaskStatus;
   tasks: Task[];
+  moveTask: (id: number, status: TaskStatus) => void;
 };
 
-export default function TaskColumn({ title, status, tasks }: TaskColumnProps) {
+export default function TaskColumn({
+  title,
+  status,
+  tasks,
+  moveTask,
+}: TaskColumnProps) {
   const filteredTasks = tasks.filter((task) => task.status === status);
   return (
-    <div>
-      <h2>{title}</h2>
-
-      {filteredTasks.map((task) => (
-        <TaskCard key={task.id} task={task} />
-      ))}
+    <div className="">
+      <div className="font-bold text-2xl pb-5">{title}</div>
+      <div className="">
+        {filteredTasks.map((task) => (
+          <TaskCard key={task.id} task={task} moveTask={moveTask} />
+        ))}
+      </div>
     </div>
   );
 }
