@@ -2,9 +2,9 @@ export type TaskStatus = "todo" | "in-progress" | "done";
 
 export interface Task {
   id: number;
-  title?: string;
+  title: string;
   description?: string;
   priority?: "low" | "medium" | "high";
   dueDate?: string;
-  status?: TaskStatus;
+  status: TaskStatus;
 }

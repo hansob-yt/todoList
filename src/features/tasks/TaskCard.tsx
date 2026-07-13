@@ -1,6 +1,7 @@
 // import { Clock5, UserRoundPlus, Users } from "lucide-react";
 
 import type { Task, TaskStatus } from "../../types/task";
+import { getNextStatus, getPreviousStatus } from "../../utility/taskStatus";
 
 type TaskCardProps = {
   task: Task;
@@ -18,7 +19,22 @@ export default function TaskCard({ task, moveTask }: TaskCardProps) {
         <div className="text-xl font-bold">{title}</div>
         <div className="text-lg">{description}</div>
         <div className="text-sm">{dueDate}</div>
-        <button onClick={() => moveTask(id, "done")}>Move to Done</button>
+        <div className="flex justify-between">
+          <button
+            className="cursor-pointer"
+            onClick={() => moveTask(task.id, getPreviousStatus(task.status))}
+            disabled={task.status === "todo"}
+          >
+            Previous
+          </button>
+          <button
+            className="cursor-pointer"
+            onClick={() => moveTask(task.id, getNextStatus(task.status))}
+            disabled={task.status === "done"}
+          >
+            Next
+          </button>
+        </div>
       </div>
     </div>
   );
