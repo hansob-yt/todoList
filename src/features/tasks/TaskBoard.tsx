@@ -5,7 +5,7 @@ import AddTaskModal from "./AddTaskModal";
 import { Plus } from "lucide-react";
 
 export default function TaskBoard() {
-  const { tasks, loading, error, moveTask, addTask } = useTasks();
+  const { tasks, loading, error, moveTask, addTask, deleteTask } = useTasks();
   const [isAddTaskOpen, setIsAddTaskOpen] = useState(false);
   const [priorityFilter, setPriorityFilter] = useState<
     "all" | "low" | "medium" | "high"
@@ -70,6 +70,7 @@ export default function TaskBoard() {
           status="todo"
           tasks={filteredTasks}
           moveTask={moveTask}
+          deleteTask={deleteTask}
         />
 
         <TaskColumn
@@ -77,6 +78,7 @@ export default function TaskBoard() {
           status="in-progress"
           tasks={filteredTasks}
           moveTask={moveTask}
+          deleteTask={deleteTask}
         />
 
         <TaskColumn
@@ -84,6 +86,7 @@ export default function TaskBoard() {
           status="done"
           tasks={filteredTasks}
           moveTask={moveTask}
+          deleteTask={deleteTask}
         />
       </div>
       <AddTaskModal

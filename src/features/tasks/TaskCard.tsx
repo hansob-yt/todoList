@@ -1,14 +1,20 @@
 // import { Clock5, UserRoundPlus, Users } from "lucide-react";
 
+import Button from "../../components/Button";
 import type { Task, TaskStatus } from "../../types/task";
 import { getNextStatus, getPreviousStatus } from "../../utility/taskStatus";
 
 type TaskCardProps = {
   task: Task;
   moveTask: (id: number, status: TaskStatus) => void;
+  deleteTask: (id: number) => void;
 };
 
-export default function TaskCard({ task, moveTask }: TaskCardProps) {
+export default function TaskCard({
+  task,
+  moveTask,
+  deleteTask,
+}: TaskCardProps) {
   const { id, title, description, dueDate, priority } = task;
 
   return (
@@ -20,21 +26,24 @@ export default function TaskCard({ task, moveTask }: TaskCardProps) {
         <div className="text-lg">{description}</div>
         <div className="text-sm">{dueDate}</div>
         <div className="text-sm">{priority}</div>
-        <div className="flex justify-between">
-          <button
-            className="cursor-pointer"
+        <div className="flex justify-between p-3">
+          <Button
+            background="blue"
             onClick={() => moveTask(task.id, getPreviousStatus(task.status))}
             disabled={task.status === "todo"}
           >
             Previous
-          </button>
-          <button
-            className="cursor-pointer"
+          </Button>
+          <Button background="red" onClick={() => deleteTask(task.id)}>
+            Delete
+          </Button>
+          <Button
+            background="blue"
             onClick={() => moveTask(task.id, getNextStatus(task.status))}
             disabled={task.status === "done"}
           >
             Next
-          </button>
+          </Button>
         </div>
       </div>
     </div>

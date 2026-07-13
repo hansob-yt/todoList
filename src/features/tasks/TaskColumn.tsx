@@ -7,6 +7,7 @@ type TaskColumnProps = {
   status: TaskStatus;
   tasks: Task[];
   moveTask: (id: number, status: TaskStatus) => void;
+  deleteTask: (id: number) => void;
 };
 
 export default function TaskColumn({
@@ -14,6 +15,7 @@ export default function TaskColumn({
   status,
   tasks,
   moveTask,
+  deleteTask,
 }: TaskColumnProps) {
   const filteredTasks = tasks.filter((task) => task.status === status);
   return (
@@ -21,7 +23,12 @@ export default function TaskColumn({
       <div className="font-bold text-2xl pb-5">{title}</div>
       <div className="">
         {filteredTasks.map((task) => (
-          <TaskCard key={task.id} task={task} moveTask={moveTask} />
+          <TaskCard
+            key={task.id}
+            task={task}
+            moveTask={moveTask}
+            deleteTask={deleteTask}
+          />
         ))}
       </div>
     </div>

@@ -28,6 +28,10 @@ export function useTasks() {
     });
   };
 
+  const deleteTask = (id: number) => {
+    setTasks((prevTasks) => prevTasks.filter((task) => task.id !== id));
+  };
+
   useEffect(() => {
     async function fetchTasks() {
       try {
@@ -55,5 +59,6 @@ export function useTasks() {
     error,
     moveTask,
     addTask,
+    deleteTask,
   };
 }
