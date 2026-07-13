@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import { getTasks } from "../services/taskApi";
 import type { Task } from "../types/task";
 import type { TaskStatus } from "../types/task";
+import { useLocalStorage } from "./useLocalStorage";
 
 export function useTasks() {
-  const [tasks, setTasks] = useState<Task[]>([]);
+  const [tasks, setTasks] = useLocalStorage<Task[]>("tasks", []);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -21,24 +22,20 @@ export function useTasks() {
       try {
         setLoading(true);
 
-        const data = await getTasks();
-
-        setTasks(data);
-      } catch (err) {
-        if (err instanceof Error) {
-          console.error(err.message);
-          setError(err.message);
-        } else {
-          console.error(err);
-          setError("Something went wrong.");
+        if (tasks.length === 0) {
+          const data = await getTasks();
+          setTasks(data);
         }
+      } catch (err) {
+        console.error(err);
+        setError("Failed to fetch tasks.");
       } finally {
         setLoading(false);
       }
     }
 
     fetchTasks();
-  }, []);
+  }, [setTasks, tasks.length]);
 
   return {
     tasks,
