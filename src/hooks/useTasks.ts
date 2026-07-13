@@ -17,6 +17,17 @@ export function useTasks() {
     );
   };
 
+  const addTask = (task: Omit<Task, "id">) => {
+    setTasks((prevTasks) => {
+      const nextId =
+        prevTasks.length > 0
+          ? Math.max(...prevTasks.map((prevTask) => prevTask.id)) + 1
+          : 1;
+
+      return [{ ...task, id: nextId }, ...prevTasks];
+    });
+  };
+
   useEffect(() => {
     async function fetchTasks() {
       try {
@@ -43,5 +54,6 @@ export function useTasks() {
     loading,
     error,
     moveTask,
+    addTask,
   };
 }
