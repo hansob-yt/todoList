@@ -31,6 +31,14 @@
       "priority": "high",
       "dueDate": "2026-07-21",
       "status": "todo"
+    },
+    {
+      "id": 5,
+      "title": "Design sign in ",
+      "description": "Create sign in UI with Tailwind",
+      "priority": "medium",
+      "dueDate": "2026-07-21",
+      "status": "todo"
     }
   ]
 }
