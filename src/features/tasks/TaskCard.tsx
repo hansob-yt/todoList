@@ -9,7 +9,7 @@ type TaskCardProps = {
 };
 
 export default function TaskCard({ task, moveTask }: TaskCardProps) {
-  const { id, title, description, dueDate } = task;
+  const { id, title, description, dueDate, priority } = task;
 
   return (
     <div className="relative rounded-2xl flex flex-col-reverse gap-3 cursor-default transition-all duration-300 overflow-hidden bg-gray-100 hover:-translate-y-0.5 hover:shadow-[0_4px_8px_0_#0000000D] shadow-[0_1px_2px_0_#0000000D] mb-8">
@@ -19,6 +19,7 @@ export default function TaskCard({ task, moveTask }: TaskCardProps) {
         <div className="text-xl font-bold">{title}</div>
         <div className="text-lg">{description}</div>
         <div className="text-sm">{dueDate}</div>
+        <div className="text-sm">{priority}</div>
         <div className="flex justify-between">
           <button
             className="cursor-pointer"
