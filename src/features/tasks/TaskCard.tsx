@@ -28,17 +28,17 @@ export default function TaskCard({
         <div className="text-sm">{priority}</div>
         <div className="flex justify-between p-3">
           <Button
-            background="blue"
+            variant="blue"
             onClick={() => moveTask(task.id, getPreviousStatus(task.status))}
             disabled={task.status === "todo"}
           >
             Previous
           </Button>
-          <Button background="red" onClick={() => deleteTask(task.id)}>
+          <Button variant="red" onClick={() => deleteTask(task.id)}>
             Delete
           </Button>
           <Button
-            background="blue"
+            variant="blue"
             onClick={() => moveTask(task.id, getNextStatus(task.status))}
             disabled={task.status === "done"}
           >
