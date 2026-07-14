@@ -1,15 +1,6 @@
-import type { Task } from "../types/task";
+import type { Task, MockApiTask } from "../types/task";
 
 const API_URL = "https://6a54c612e49d9eb2cc551f7a.mockapi.io/todoApp";
-
-interface MockApiTask {
-  id: string;
-  title?: string;
-  description?: string;
-  status?: string;
-  priority?: string;
-  dueDate?: string;
-}
 
 function mapToLocalTask(item: MockApiTask): Task {
   const status =
