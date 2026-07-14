@@ -5,19 +5,13 @@ const statusOrder: TaskStatus[] = ["todo", "in-progress", "done"];
 export function getNextStatus(currentStatus: TaskStatus): TaskStatus {
   const currentIndex = statusOrder.indexOf(currentStatus);
 
-  if (currentIndex === statusOrder.length - 1) {
-    return currentStatus;
-  }
-
-  return statusOrder[currentIndex + 1];
+  return currentIndex === statusOrder.length - 1
+    ? currentStatus
+    : statusOrder[currentIndex + 1];
 }
 
 export function getPreviousStatus(currentStatus: TaskStatus): TaskStatus {
   const currentIndex = statusOrder.indexOf(currentStatus);
 
-  if (currentIndex === 0) {
-    return currentStatus;
-  }
-
-  return statusOrder[currentIndex - 1];
+  return currentIndex === 0 ? currentStatus : statusOrder[currentIndex - 1];
 }
