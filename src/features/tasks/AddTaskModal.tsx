@@ -31,13 +31,9 @@ export default function AddTaskModal({
     onClose();
   };
 
-  const handleSubmit = (event: React.SyntheticEvent<HTMLFormElement>) => {
-    event.preventDefault();
-
+  const handleSubmit = () => {
     const trimmedTitle = title.trim();
-    if (!trimmedTitle) {
-      return;
-    }
+    if (!trimmedTitle) return;
 
     onAddTask({
       title: trimmedTitle,
