@@ -8,3 +8,12 @@ export interface Task {
   dueDate?: string;
   status: TaskStatus;
 }
+
+export interface MockApiTask {
+  id: string;
+  title?: string;
+  description?: string;
+  status: string;
+  priority: string;
+  dueDate?: string;
+}
