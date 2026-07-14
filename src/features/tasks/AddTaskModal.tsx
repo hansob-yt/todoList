@@ -59,7 +59,7 @@ export default function AddTaskModal({
           </span>
           <input
             type="text"
-            className="w-full rounded-md border border-gray-300 px-3 py-2 outline-none focus:border-gray-900"
+            className="w-full rounded-md border border-gray-300 px-3 py-2 outline-none focus:border-gray-900 text-sm"
             value={title}
             onChange={(event) => setTitle(event.target.value)}
             placeholder="Add a task title"
@@ -70,14 +70,14 @@ export default function AddTaskModal({
 
         <label className="block">
           <span className="mb-1 block text-sm font-medium text-gray-700">
-            Description
+            Description{" "}
+            <span className="text-gray-400 text-xs">(Optional)</span>
           </span>
           <textarea
-            className="min-h-24 w-full resize-y rounded-md border border-gray-300 px-3 py-2 outline-none focus:border-gray-900"
+            className="min-h-24 w-full resize-y rounded-md border border-gray-300 px-3 py-2 outline-none focus:border-gray-900 text-sm"
             value={description}
             onChange={(event) => setDescription(event.target.value)}
             placeholder="Optional details"
-            required
           />
         </label>
 
@@ -87,7 +87,7 @@ export default function AddTaskModal({
               Priority
             </span>
             <select
-              className="w-full rounded-md border border-gray-300 px-3 py-2 outline-none focus:border-gray-900"
+              className="w-full rounded-md border border-gray-300 px-3 py-2 outline-none focus:border-gray-900 text-sm bg-white"
               value={priority}
               onChange={(event) =>
                 setPriority(event.target.value as Task["priority"])
@@ -101,23 +101,23 @@ export default function AddTaskModal({
 
           <label className="block">
             <span className="mb-1 block text-sm font-medium text-gray-700">
-              Due date
+              Due date <span className="text-gray-400 text-xs">(Optional)</span>
             </span>
             <input
               type="date"
-              className="w-full rounded-md border border-gray-300 px-3 py-2 outline-none focus:border-gray-900"
+              className="w-full rounded-md border border-gray-300 px-3 py-2 outline-none focus:border-gray-900 text-sm"
               value={dueDate}
               onChange={(event) => setDueDate(event.target.value)}
-              required
             />
           </label>
         </div>
 
-        <div className="flex justify-end gap-3 pt-2">
-          <Button
-            variant="dark"
-            className="rounded-md bg-gray-900 px-4 py-2 text-white hover:bg-gray-700"
-          >
+        <div className="flex justify-end gap-3 pt-4 border-t border-gray-100 mt-6">
+          <Button type="button" variant="outline" onClick={handleClose}>
+            Cancel
+          </Button>
+
+          <Button type="submit" variant="dark">
             Create
           </Button>
         </div>
