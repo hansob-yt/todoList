@@ -56,9 +56,8 @@ export default function TaskBoard() {
           </select>
         </div>
 
-        {/* استفاده از کامپوننت دکمه سفارشی شما */}
         <Button variant="dark" onClick={() => setIsAddTaskOpen(true)}>
-          <Plus size={18} aria-hidden="true" />
+          <Plus size={18} />
           New Task
         </Button>
       </div>
@@ -68,7 +67,7 @@ export default function TaskBoard() {
         <ErrorState message={error} onRetry={() => window.location.reload()} />
       )}
 
-      {/* Main Board Area */}
+      {/* Main Area */}
       {loading ? (
         <LoadingState message="Loading tasks from server..." />
       ) : isBoardEmpty ? (

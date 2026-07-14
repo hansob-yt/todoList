@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Modal from "../../components/Modal";
 import type { Task } from "../../types/task";
+import Button from "../../components/Button";
 
 type AddTaskModalProps = {
   isOpen: boolean;
@@ -76,6 +77,7 @@ export default function AddTaskModal({
             value={description}
             onChange={(event) => setDescription(event.target.value)}
             placeholder="Optional details"
+            required
           />
         </label>
 
@@ -91,9 +93,9 @@ export default function AddTaskModal({
                 setPriority(event.target.value as Task["priority"])
               }
             >
-              <option value="low">Low</option>
-              <option value="medium">Medium</option>
               <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
             </select>
           </label>
 
@@ -106,24 +108,18 @@ export default function AddTaskModal({
               className="w-full rounded-md border border-gray-300 px-3 py-2 outline-none focus:border-gray-900"
               value={dueDate}
               onChange={(event) => setDueDate(event.target.value)}
+              required
             />
           </label>
         </div>
 
         <div className="flex justify-end gap-3 pt-2">
-          <button
-            type="button"
-            className="rounded-md border border-gray-300 px-4 py-2 text-gray-700 hover:bg-gray-100"
-            onClick={handleClose}
-          >
-            Cancel
-          </button>
-          <button
-            type="submit"
+          <Button
+            variant="dark"
             className="rounded-md bg-gray-900 px-4 py-2 text-white hover:bg-gray-700"
           >
             Create
-          </button>
+          </Button>
         </div>
       </form>
     </Modal>
