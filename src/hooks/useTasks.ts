@@ -1,56 +1,87 @@
 import { useEffect, useState } from "react";
-import { getTasks } from "../services/taskApi";
-import type { Task } from "../types/task";
-import type { TaskStatus } from "../types/task";
+import {
+  getTasks,
+  createTask,
+  updateTask,
+  deleteTaskFromServer,
+} from "../services/taskApi";
+import type { Task, TaskStatus } from "../types/task";
 import { useLocalStorage } from "./useLocalStorage";
 
 export function useTasks() {
   const [tasks, setTasks] = useLocalStorage<Task[]>("tasks", []);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const moveTask = (id: number, newStatus: TaskStatus) => {
-    setTasks((prevTasks) =>
-      prevTasks.map((task) =>
-        task.id === id ? { ...task, status: newStatus } : task,
-      ),
-    );
+  // move status
+  const moveTask = async (id: number, newStatus: TaskStatus) => {
+    try {
+      setTasks((prevTasks) =>
+        prevTasks.map((task) =>
+          task.id === id ? { ...task, status: newStatus } : task,
+        ),
+      );
+      await updateTask(id, { status: newStatus });
+    } catch (err) {
+      console.error(err);
+      setError("Failed to update task status on the server.");
+    }
   };
 
-  const addTask = (task: Omit<Task, "id">) => {
-    setTasks((prevTasks) => {
-      const nextId =
-        prevTasks.length > 0
-          ? Math.max(...prevTasks.map((prevTask) => prevTask.id)) + 1
-          : 1;
+  // add task
+  const addTask = async (newTaskData: Omit<Task, "id">) => {
+    try {
+      setLoading(true);
+      setError("");
 
-      return [{ ...task, id: nextId }, ...prevTasks];
-    });
+      const createdTask = await createTask(newTaskData);
+
+      setTasks((prevTasks) => [createdTask, ...prevTasks]);
+    } catch (err) {
+      console.error(err);
+      setError("Failed to add new task to the server.");
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const deleteTask = (id: number) => {
-    setTasks((prevTasks) => prevTasks.filter((task) => task.id !== id));
+  // delete task
+  const deleteTask = async (id: number) => {
+    try {
+      setTasks((prevTasks) => prevTasks.filter((task) => task.id !== id));
+
+      await deleteTaskFromServer(id);
+    } catch (err) {
+      console.error(err);
+      setError("Failed to delete task from the server.");
+    }
   };
 
+  // first loading
   useEffect(() => {
     async function fetchTasks() {
+      // if preload?
+      if (tasks.length > 0) {
+        setLoading(false);
+        return;
+      }
+
       try {
         setLoading(true);
-
-        if (tasks.length === 0) {
-          const data = await getTasks();
-          setTasks(data);
-        }
+        setError("");
+        const data = await getTasks();
+        setTasks(data);
       } catch (err) {
         console.error(err);
-        setError("Failed to fetch tasks.");
+        setError("Failed to load tasks. Please check your connection.");
       } finally {
         setLoading(false);
       }
     }
 
     fetchTasks();
-  }, [setTasks, tasks.length]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return {
     tasks,
